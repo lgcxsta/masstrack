@@ -1,0 +1,272 @@
+const SL = [
+  ["Petit-déjeuner", "07h00", "#f5c518", "#241c00"],
+  ["Déjeuner", "12h30", "#5ee06b", "#06260d"],
+  ["Collation", "16h00", "#6c63ff", "#fff"],
+  ["Dîner", "19h30", "#5ee06b", "#06260d"],
+  ["Collation soir", "22h00", "#ffa534", "#2a1800"],
+];
+
+const ML = [
+  // --- PETIT-DÉJEUNER ---
+  [
+    // IMAGE CORRIGÉE : Vrai bol de flocons d'avoine au lieu des livres
+    [
+      "Flocons d’avoine, banane et beurre de cacahuète",
+      "https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=600&q=80",
+      610,
+      23,
+      82,
+      20,
+      [
+        ["Flocons d’avoine", 80, "g"],
+        ["Lait entier", 250, "ml"],
+        ["Banane (120 g)", 1, "u"],
+        ["Beurre de cacahuète", 20, "g"],
+      ],
+    ],
+    [
+      "Œufs brouillés, pain complet et avocat",
+      "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
+      640,
+      32,
+      60,
+      28,
+      [
+        ["Œufs", 3, "u"],
+        ["Pain complet", 80, "g"],
+        ["Avocat", 70, "g"],
+        ["Lait entier", 250, "ml"],
+      ],
+    ],
+    [
+      "Pancakes avoine et skyr",
+      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80",
+      620,
+      36,
+      78,
+      14,
+      [
+        ["Flocons d’avoine", 80, "g"],
+        ["Œufs", 2, "u"],
+        ["Banane (120 g)", 1, "u"],
+        ["Skyr", 150, "g"],
+      ],
+    ],
+  ],
+  // --- DÉJEUNER ---
+  [
+    [
+      "Riz, poulet et légumes",
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+      680,
+      43,
+      82,
+      15,
+      [
+        ["Riz complet (cuit)", 200, "g"],
+        ["Blanc de poulet", 150, "g"],
+        ["Brocoli", 150, "g"],
+        ["Huile d’olive", 10, "g"],
+      ],
+    ],
+    [
+      "Pâtes bolognaise",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80",
+      720,
+      45,
+      88,
+      18,
+      [
+        ["Pâtes complètes (cuites)", 250, "g"],
+        ["Bœuf haché 5 %", 150, "g"],
+        ["Sauce tomate", 100, "g"],
+        ["Parmesan", 10, "g"],
+      ],
+    ],
+    [
+      "Wrap poulet et crudités",
+      "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
+      690,
+      42,
+      80,
+      20,
+      [
+        ["Wraps", 2, "u"],
+        ["Blanc de poulet", 120, "g"],
+        ["Crudités", 100, "g"],
+        ["Fromage râpé", 30, "g"],
+      ],
+    ],
+    [
+      "Patate douce, steak haché et haricots",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+      700,
+      40,
+      82,
+      18,
+      [
+        ["Patate douce", 300, "g"],
+        ["Steak haché 5 %", 150, "g"],
+        ["Haricots verts", 150, "g"],
+        ["Huile d’olive", 10, "g"],
+      ],
+    ],
+  ],
+  // --- COLLATION APREM ---
+  [
+    [
+      "Yaourt grec, granola et fruits",
+      "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=600&q=80",
+      400,
+      23,
+      55,
+      10,
+      [
+        ["Yaourt grec", 200, "g"],
+        ["Granola", 50, "g"],
+        ["Pomme (150 g)", 1, "u"],
+        ["Miel", 10, "g"],
+      ],
+    ],
+    [
+      "Fromage blanc, flocons et fruits rouges",
+      "https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=600&q=80",
+      360,
+      22,
+      48,
+      6,
+      [
+        ["Fromage blanc", 200, "g"],
+        ["Flocons d’avoine", 40, "g"],
+        ["Fruits rouges", 100, "g"],
+        ["Miel", 10, "g"],
+      ],
+    ],
+    [
+      "Banane, noix et dattes",
+      "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=80",
+      380,
+      8,
+      58,
+      14,
+      [
+        ["Banane (120 g)", 1, "u"],
+        ["Noix", 25, "g"],
+        ["Dattes", 3, "u"],
+        ["Lait entier", 200, "ml"],
+      ],
+    ],
+  ],
+  // --- DÎNER ---
+  [
+    [
+      "Saumon, pommes de terre et légumes",
+      "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80",
+      650,
+      40,
+      60,
+      22,
+      [
+        ["Saumon", 180, "g"],
+        ["Pommes de terre", 250, "g"],
+        ["Haricots verts", 150, "g"],
+        ["Huile d’olive", 10, "g"],
+      ],
+    ],
+    [
+      "Poulet curry et riz basmati",
+      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",
+      660,
+      42,
+      76,
+      18,
+      [
+        ["Blanc de poulet", 150, "g"],
+        ["Riz basmati (cuit)", 200, "g"],
+        ["Lait de coco léger", 100, "ml"],
+        ["Légumes", 150, "g"],
+      ],
+    ],
+    [
+      "Cabillaud, pâtes et courgettes",
+      "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
+      620,
+      45,
+      76,
+      12,
+      [
+        ["Cabillaud", 200, "g"],
+        ["Pâtes (cuites)", 250, "g"],
+        ["Courgettes", 150, "g"],
+        ["Huile d’olive", 10, "g"],
+      ],
+    ],
+    [
+      "Omelette, pommes de terre et salade",
+      "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=600&q=80",
+      640,
+      32,
+      58,
+      28,
+      [
+        ["Œufs", 3, "u"],
+        ["Pommes de terre", 250, "g"],
+        ["Fromage râpé", 30, "g"],
+        ["Salade", 80, "g"],
+      ],
+    ],
+  ],
+  // --- COLLATION SOIR ---
+  [
+    [
+      "Pain complet et lait",
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+      330,
+      15,
+      45,
+      10,
+      [
+        ["Pain complet", 80, "g"],
+        ["Fromage blanc 0 %", 150, "g"],
+        ["Amandes", 20, "g"],
+        ["Miel", 10, "g"],
+      ],
+    ],
+    [
+      "Skyr, noix et miel",
+      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80",
+      320,
+      28,
+      22,
+      14,
+      [
+        ["Skyr", 200, "g"],
+        ["Noix", 20, "g"],
+        ["Miel", 10, "g"],
+      ],
+    ],
+    [
+      "Lait chaud et flocons",
+      "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=600&q=80",
+      340,
+      16,
+      52,
+      8,
+      [
+        ["Lait entier", 300, "ml"],
+        ["Flocons d’avoine", 50, "g"],
+        ["Banane (120 g)", 1, "u"],
+      ],
+    ],
+  ],
+];
+
+const SCH = [
+  [0, 0, 0, 0, 0],
+  [1, 1, 1, 1, 1],
+  [2, 2, 2, 2, 2],
+  [0, 3, 0, 3, 1],
+  [1, 0, 2, 0, 2],
+  [2, 1, 1, 2, 0],
+  [0, 2, 0, 1, 1],
+];

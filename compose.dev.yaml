@@ -1,0 +1,41 @@
+name: masstrack-dev
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_ENV: dev
+    image: lgcxsta/masstrack:dev
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: masstrack
+      DB_USER: masstrack_user
+      DB_PASS: masstrack_pass
+      APP_DEBUG: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: masstrack
+      MYSQL_USER: masstrack_user
+      MYSQL_PASSWORD: masstrack_pass
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_dev_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_dev_data:
