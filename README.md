@@ -229,6 +229,13 @@ Chaque environnement utilise deux conteneurs, reliés par le réseau par défaut
 | Redémarrage automatique  | Non                                                | Oui (`restart: always`)                         |
 | Volume de la base        | `db_dev_data`                                      | `db_prod_data`                                  |
 
+### Pourquoi un build local plutôt qu’un pull de `:dev` ?
+
+Bien que l’image `lgcxsta/masstrack:dev` soit publiée sur Docker Hub (à titre de publication complète des deux variantes et d’alternative de récupération manuelle), `compose.dev.yaml` effectue volontairement un build local pour plusieurs raisons techniques :
+- **Cohérence stricte avec le dépôt** : en développement, les modifications portent souvent non seulement sur `./src` (monté en volume), mais aussi sur le `Dockerfile`, les dépendances système/PHP ou la configuration (`docker/php.dev.ini`). Un build local évite de travailler avec un tag `:dev` désynchronisé ou oublié lors d’un `docker push`.
+- **Boucle d’itération rapide et fiable** : le développeur n’a pas à dépendre d’un aller-retour sur le registre Docker Hub à chaque ajustement d’environnement, ni à risquer d’écraser ou de polluer une image partagée avec un état intermédiaire.
+- **Séparation claire des responsabilités avec la production** : `compose.prod.yaml` impose un `pull` sans build sur `lgcxsta/masstrack:prod` afin de valider un artefact figé et reproductible, tandis que l’environnement `dev` privilégie la réactivité et la fidélité au code local.
+
 ## Vérification
 
 Les deux environnements doivent être lancés.
